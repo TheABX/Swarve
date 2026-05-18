@@ -318,7 +318,7 @@ function IPhoneMockup() {
 
           {/* Video */}
           <video
-            src="/videos/Untitled design.mp4"
+            src="/videos/hero.mp4"
             autoPlay
             loop
             muted

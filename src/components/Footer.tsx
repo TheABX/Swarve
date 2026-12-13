@@ -8,6 +8,11 @@ const links = {
   Legal: ["Privacy Policy", "Terms of Service", "Cookie Policy"],
 };
 
+/** Pages that exist; every other footer link is still a placeholder. */
+const itemHrefs: Record<string, string> = {
+  "Privacy Policy": "/privacy",
+};
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -48,7 +53,7 @@ export default function Footer() {
                 {items.map((item) => (
                   <li key={item}>
                     <a
-                      href="#"
+                      href={itemHrefs[item] ?? "#"}
                       className="text-sm text-muted hover:text-cream transition-colors duration-200"
                     >
                       {item}
@@ -62,7 +67,12 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
-          <p>© {year} Swarve, Inc. All rights reserved.</p>
+          <p>
+            © {year} Lifephoria Pty Ltd. All rights reserved. ·{" "}
+            <a href="mailto:support@swarve.app" className="hover:text-cream transition-colors duration-200">
+              support@swarve.app
+            </a>
+          </p>
           <p className="flex items-center gap-1.5">
             Made with
             <svg
